@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CarCheck AI
 
-## Getting Started
+אתר MVP לשירות ידני לבדיקת מודעות רכב יד שנייה.
 
-First, run the development server:
+> **האתר אינו מוכן להשקה.** שליחת הפניות היא Mock: דבר לא נשמר ולא נשלח.
+
+## הרצה
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## איפה משנים מה
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| מה | קובץ |
+|---|---|
+| שם המותג ומחירים | `src/content/site.ts` |
+| טקסטים ו-FAQ | `src/content/landing.ts` |
+| מודל הדוח והדוגמה הבדויה | `src/content/sample-report.ts` |
+| שדות וכללי תקינות | `src/lib/check-request/schema.ts` |
+| צבעים | `src/app/globals.css` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## חיבור שליחת פניות
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. מוסיפים קובץ שמממש את `CheckRequestService` ליד `mock-service.ts`. `submit` חייב לזרוק שגיאה אם השמירה נכשלה.
+2. מחליפים את המימוש ב-`src/lib/check-request/service.ts`, עדיין עם `isLive: false`.
+3. צילומי מסך: כרגע לשרת מגיעים רק שם, סוג וגודל. צריך להעלות את הקבצים ישירות לאחסון (signed URL), להוסיף לסכמה מזהה קובץ, ולאמת סוג וגודל גם בצד האחסון.
+4. מוסיפים הגנה מספאם והגבלת קצב. ה-Server Action הוא endpoint ציבורי.
+5. שולחים פנייה אמיתית מהאתר הפרוס ומוודאים שהיא והתמונות הגיעו.
+6. רק אז משנים ל-`isLive: true`. זה מסיר את באנר ההדגמה, מחליף את עמוד ההצלחה ופותח את האתר לאינדוקס. הטקסטים בעמודי התנאים, הפרטיות, המחירים וה-FAQ מתעדכנים ידנית.
